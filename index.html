@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kevin Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/index.min.js"></script>
+</head>
+<body class="bg-slate-900 text-white overflow-x-hidden">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-slate-900/95 backdrop-blur-md z-50 border-b border-slate-700">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0">
+                    <h1 class="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Kevin Korir</h1>
+                </div>
+                <button id="menu-toggle" class="md:hidden text-2xl text-cyan-400">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul id="nav-menu" class="hidden md:flex space-x-8">
+                    <li><a href="#home" class="nav-link hover:text-cyan-400 transition">Home</a></li>
+                    <li><a href="#about" class="nav-link hover:text-cyan-400 transition">About</a></li>
+                    <li><a href="#skills" class="nav-link hover:text-cyan-400 transition">Skills</a></li>
+                    <li><a href="#projects" class="nav-link hover:text-cyan-400 transition">Projects</a></li>
+                    <li><a href="#contact" class="nav-link hover:text-cyan-400 transition">Contact</a></li>
+                </ul>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden pb-4">
+                <a href="#home" class="block py-2 nav-link hover:text-cyan-400 transition">Home</a>
+                <a href="#about" class="block py-2 nav-link hover:text-cyan-400 transition">About</a>
+                <a href="#skills" class="block py-2 nav-link hover:text-cyan-400 transition">Skills</a>
+                <a href="#projects" class="block py-2 nav-link hover:text-cyan-400 transition">Projects</a>
+                <a href="#contact" class="block py-2 nav-link hover:text-cyan-400 transition">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-20 px-4 bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900">
+        <div class="max-w-6xl mx-auto w-full">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="text-center md:text-left z-10">
+                    <h2 class="text-5xl md:text-7xl font-bold mb-6">
+                        <span class="text-white">Hello, I'm</span>
+                        <span class="bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent"> Kevin Kiprono Korir</span>
+                    </h2>
+                    <p class="text-xl md:text-2xl text-gray-300 mb-8">Full-Stack Software Developer</p>
+                    <p class="text-lg text-gray-400 mb-8 leading-relaxed">I create beautiful, responsive web applications with modern technologies. Specialized in building engaging user experiences and scalable solutions.</p>
+                    <p class="text-lg text-gray-400 mb-8 leading-relaxed">Currently available for freelance projects and collaborations.</p>
+
+
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                        <a href="#projects" class="px-8 py-3 bg-gradient-to-r from-cyan-400 to-blue-500 text-white font-semibold rounded-lg hover:shadow-lg hover:shadow-cyan-500/50 transition transform hover:scale-105">View My Work</a>
+                        <a href="#contact" class="px-8 py-3 border-2 border-cyan-400 text-cyan-400 font-semibold rounded-lg hover:bg-cyan-400 hover:text-slate-900 transition">Get In Touch</a>
+                    </div>
+                </div>
+                <div class="hidden md:flex justify-center">
+                    <div class="relative w-80 h-80">
+                        <div class="absolute inset-0 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full opacity-75 blur-2xl animate-pulse"></div>
+                        <div class="absolute inset-0 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full opacity-75 blur-2xl animate-pulse" style="animation-delay: 2s;"></div>
+                        <div class="absolute inset-4 bg-slate-900 rounded-full flex items-center justify-center overflow-hidden">
+                            <img src="asset/kevin.jpg.jpg" alt="Kevin Profile" class="w-full h-full object-cover rounded-full">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 bg-slate-800">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold mb-12 text-center">
+                <span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">About Me</span>
+            </h2>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="bg-slate-700 rounded-lg p-8 shadow-lg">
+                    <img src="asset/kevin.jpg.jpg" alt="Profile" class="w-full rounded-lg mb-6 hover:shadow-lg hover:shadow-cyan-500/50 transition">
+                    <div class="flex justify-center gap-4">
+                        <a href="https://github.com/kevinkiprono" target="_blank" class="w-12 h-12 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full flex items-center justify-center hover:shadow-lg hover:shadow-cyan-500/50 transition"><i class="fab fa-github text-white"></i></a>
+                        <a href="https://www.linkedin.com/in/kevin-kiprono-korir/" target="_blank" class="w-12 h-12 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full flex items-center justify-center hover:shadow-lg hover:shadow-cyan-500/50 transition"><i class="fab fa-linkedin text-white"></i></a>
+                        <a href="https://x.com/Kevinki32194714?t=5TjvpB3rJRXp-06x7m6KIw&s=09" target="_blank" class="w-12 h-12 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full flex items-center justify-center hover:shadow-lg hover:shadow-cyan-500/50 transition"><i class="fab fa-twitter text-white"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <p class="text-lg text-gray-300 mb-6 leading-relaxed">
+                        I'm a passionate developer with 1+ years of experience in creating dynamic web applications. I love turning ideas into reality through code and design.
+        
+                    </p>
+                    <p class="text-lg text-gray-300 mb-6 leading-relaxed">
+                        My journey in tech started with a curiosity about how things work, which evolved into a career of building innovative solutions. I specialize in modern web technologies and best practices of software development.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-slate-700 p-4 rounded-lg">
+                            <p class="text-3xl font-bold text-cyan-400">15+</p>
+                            <p class="text-gray-400">Projects Completed</p>
+                        </div>
+                        <div class="bg-slate-700 p-4 rounded-lg">
+                            <p class="text-3xl font-bold text-cyan-400">5+</p>
+                            <p class="text-gray-400">Happy Clients</p>
+                        </div>
+                        <div class="bg-slate-700 p-4 rounded-lg">
+                            <p class="text-3xl font-bold text-cyan-400">1+</p>
+                            <p class="text-gray-400">Years Experience</p>
+                        </div>
+                        <div class="bg-slate-700 p-4 rounded-lg">
+                            <p class="text-3xl font-bold text-cyan-400">100%</p>
+                            <p class="text-gray-400">Dedication</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 px-4 bg-slate-900">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold mb-12 text-center">
+                <span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Skills & Technologies</span>
+            </h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Frontend -->
+                <div class="bg-slate-800 p-8 rounded-lg border border-slate-700 hover:border-cyan-400 transition">
+                    <div class="flex items-center mb-6">
+                        <i class="fas fa-laptop-code text-3xl text-cyan-400 mr-4"></i>
+                        <h3 class="text-2xl font-bold">Frontend</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <p class="text-gray-300 mb-2">HTML/CSS</p>
+                            <div class="w-full bg-slate-700 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-cyan-400 to-blue-500 h-2 rounded-full" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-gray-300 mb-2">JavaScript</p>
+                            <div class="w-full bg-slate-700 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-cyan-400 to-blue-500 h-2 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-gray-300 mb-2">React.js</React></p>
+                            <div class="w-full bg-slate-700 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-cyan-400 to-blue-500 h-2 rounded-full" style="width: 88%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-gray-300 mb-2">Tailwind CSS</p>
+                            <div class="w-full bg-slate-700 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-cyan-400 to-blue-500 h-2 rounded-full" style="width: 92%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Backend -->
+                <div class="bg-slate-800 p-8 rounded-lg border border-slate-700 hover:border-cyan-400 transition">
+                    <div class="flex items-center mb-6">
+                        <i class="fas fa-server text-3xl text-cyan-400 mr-4"></i>
+                        <h3 class="text-2xl font-bold">Backend</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <p class="text-gray-300 mb-2">Node.js</p>
+                            <div class="w-full bg-slate-700 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-cyan-400 to-blue-500 h-2 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-gray-300 mb-2">Express.js</p>
+                            <div class="w-full bg-slate-700 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-cyan-400 to-blue-500 h-2 rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-gray-300 mb-2">MongoDB</p>
+                            <div class="w-full bg-slate-700 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-cyan-400 to-blue-500 h-2 rounded-full" style="width: 87%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-gray-300 mb-2">MySQL</p>
+                            <div class="w-full bg-slate-700 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-cyan-400 to-blue-500 h-2 rounded-full" style="width: 83%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tools & Others -->
+                <div class="bg-slate-800 p-8 rounded-lg border border-slate-700 hover:border-cyan-400 transition">
+                    <div class="flex items-center mb-6">
+                        <i class="fas fa-tools text-3xl text-cyan-400 mr-4"></i>
+                        <h3 class="text-2xl font-bold">Tools</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <p class="text-gray-300 mb-2">Git & GitHub</p>
+                            <div class="w-full bg-slate-700 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-cyan-400 to-blue-500 h-2 rounded-full" style="width: 93%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-gray-300 mb-2">Postman</p>
+                            <div class="w-full bg-slate-700 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-cyan-400 to-blue-500 h-2 rounded-full" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-gray-300 mb-2">AWS</p>
+                            <div class="w-full bg-slate-700 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-cyan-400 to-blue-500 h-2 rounded-full" style="width: 78%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-gray-300 mb-2">CI/CD</p>
+                            <div class="w-full bg-slate-700 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-cyan-400 to-blue-500 h-2 rounded-full" style="width: 82%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 px-4 bg-slate-800">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold mb-12 text-center">
+                <span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Featured Projects</span>
+            </h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="bg-slate-700 rounded-lg overflow-hidden hover:shadow-lg hover:shadow-cyan-500/50 transition transform hover:scale-105 duration-300">
+                    <div class="relative overflow-hidden h-48 bg-gradient-to-r from-cyan-400 to-blue-500">
+                        <img src="https://via.placeholder.com/400x250?text=Project+1" alt="Project 1" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">E-Commerce Platform</h3>
+                        <p class="text-gray-300 mb-4">A full-featured e-commerce platform built with React and Node.js with AI-Powered Chatbot.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-cyan-900 text-cyan-300 px-3 py-1 rounded-full text-sm">React</span>
+                            <span class="bg-cyan-900 text-cyan-300 px-3 py-1 rounded-full text-sm">Node.js</span>
+                            <span class="bg-cyan-900 text-cyan-300 px-3 py-1 rounded-full text-sm">MongoDB</span>
+                        </div>
+                        <div class="flex gap-4">
+                            <a href="#" class="flex-1 py-2 bg-gradient-to-r from-cyan-400 to-blue-500 text-white rounded text-center hover:shadow-lg transition">Live Demo</a>
+                            <a href="#" class="flex-1 py-2 border border-cyan-400 text-cyan-400 rounded text-center hover:bg-cyan-400 hover:text-slate-900 transition">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-slate-700 rounded-lg overflow-hidden hover:shadow-lg hover:shadow-cyan-500/50 transition transform hover:scale-105 duration-300">
+                    <div class="relative overflow-hidden h-48 bg-gradient-to-r from-purple-500 to-pink-500">
+                        <img src="https://via.placeholder.com/400x250?text=Project+2" alt="Project 2" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Task Management App</h3>
+                        <p class="text-gray-300 mb-4">Collaborative task management application with real-time updates and team features.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-purple-900 text-purple-300 px-3 py-1 rounded-full text-sm">Vue.js</span>
+                            <span class="bg-purple-900 text-purple-300 px-3 py-1 rounded-full text-sm">Firebase</span>
+                            <span class="bg-purple-900 text-purple-300 px-3 py-1 rounded-full text-sm">Tailwind</span>
+                        </div>
+                        <div class="flex gap-4">
+                            <a href="#" class="flex-1 py-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded text-center hover:shadow-lg transition">Live Demo</a>
+                            <a href="#" class="flex-1 py-2 border border-purple-400 text-purple-300 rounded text-center hover:bg-purple-500 hover:text-white transition">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="bg-slate-700 rounded-lg overflow-hidden hover:shadow-lg hover:shadow-cyan-500/50 transition transform hover:scale-105 duration-300">
+                    <div class="relative overflow-hidden h-48 bg-gradient-to-r from-green-500 to-emerald-500">
+                        <img src="https://via.placeholder.com/400x250?text=Project+3" alt="Project 3" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">AI Chat Application</h3>
+                        <p class="text-gray-300 mb-4">Advanced AI-powered chat application with natural language processing capabilities.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-green-900 text-green-300 px-3 py-1 rounded-full text-sm">Python</span>
+                            <span class="bg-green-900 text-green-300 px-3 py-1 rounded-full text-sm">FastAPI</span>
+                            <span class="bg-green-900 text-green-300 px-3 py-1 rounded-full text-sm">AI/ML</span>
+                        </div>
+                        <div class="flex gap-4">
+                            <a href="#" class="flex-1 py-2 bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded text-center hover:shadow-lg transition">Live Demo</a>
+                            <a href="#" class="flex-1 py-2 border border-green-400 text-green-300 rounded text-center hover:bg-green-500 hover:text-white transition">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4 bg-slate-900">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold mb-12 text-center">
+                <span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Get In Touch</span>
+            </h2>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">Contact Information</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <i class="fas fa-envelope text-2xl text-cyan-400 mr-4 mt-1"></i>
+                            <div>
+                                <p class="font-semibold mb-1">Email</p>
+                                <p class="text-gray-400">kevinkiprono431@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-phone text-2xl text-cyan-400 mr-4 mt-1"></i>
+                            <div>
+                                <p class="font-semibold mb-1">Phone</p>
+                                <p class="text-gray-400">+254 719 115 920</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-2xl text-cyan-400 mr-4 mt-1"></i>
+                            <div>
+                                <p class="font-semibold mb-1">Location</p>
+                                <p class="text-gray-400">Nairobi, KENYA</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-share-alt text-2xl text-cyan-400 mr-4 mt-1"></i>
+                            <div>
+                                <p class="font-semibold mb-1">Follow Me</p>
+                                <div class="flex gap-4 mt-2">
+                                    <a href="https://github.com/kevinkiprono" target="_blank" class="text-gray-400 hover:text-cyan-400 transition"><i class="fab fa-github text-lg"></i></a>
+                                    <a href="https://www.linkedin.com/in/kevin-kiprono-korir/" target="_blank" class="text-gray-400 hover:text-cyan-400 transition"><i class="fab fa-linkedin text-lg"></i></a>
+                                    <a href="https://x.com/Kevinki32194714?t=5TjvpB3rJRXp-06x7m6KIw&s=09" target="_blank" class="text-gray-400 hover:text-cyan-400 transition"><i class="fab fa-twitter text-lg"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <form id="contact-form" class="space-y-6">
+                    <div>
+                        <input type="text" name="user_name" placeholder="Your Name" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:border-cyan-400 focus:outline-none transition" required>
+                    </div>
+                    <div>
+                        <input type="email" name="user_email" placeholder="Your Email" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:border-cyan-400 focus:outline-none transition" required>
+                    </div>
+                    <div>
+                        <textarea name="message" placeholder="Your Message" rows="5" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:border-cyan-400 focus:outline-none transition resize-none" required></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3 bg-gradient-to-r from-cyan-400 to-blue-500 text-white font-semibold rounded-lg hover:shadow-lg hover:shadow-cyan-500/50 transition transform hover:scale-105">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 py-8 px-4 border-t border-slate-700">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 mb-4 md:mb-0">&copy; 2025 Kevin Kiprono Korir Portfolio. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="https://github.com/kevinkiprono" target="_blank" class="text-gray-400 hover:text-cyan-400 transition"><i class="fab fa-github text-2xl"></i></a>
+                    <a href="https://www.linkedin.com/in/kevin-kiprono-korir/" target="_blank" class="text-gray-400 hover:text-cyan-400 transition"><i class="fab fa-linkedin text-2xl"></i></a>
+                    <a href="https://x.com/Kevinki32194714?t=5TjvpB3rJRXp-06x7m6KIw&s=09" target="_blank" class="text-gray-400 hover:text-cyan-400 transition"><i class="fab fa-twitter text-2xl"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
