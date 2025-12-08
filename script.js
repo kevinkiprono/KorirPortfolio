@@ -51,56 +51,116 @@ window.addEventListener('scroll', () => {
 });
 
 // Form submission with validation and email sending
-const contactForm = document.getElementById('contact-form');
-
-// Initialize EmailJS
-emailjs.init('YOUR_PUBLIC_KEY'); // You'll need to set up EmailJS and get your public key
-
-contactForm.addEventListener('submit', function(e) {
-    e.preventDefault();
-
-    // Get form values
-    const userName = document.querySelector('input[name="user_name"]').value.trim();
-    const userEmail = document.querySelector('input[name="user_email"]').value.trim();
-    const message = document.querySelector('textarea[name="message"]').value.trim();
+function initializeContactForm() {
+    const contactForm = document.getElementById('contact-form');
     
-    // Basic validation
-    const inputs = this.querySelectorAll('input, textarea');
-    let isValid = true;
-
-    inputs.forEach(input => {
-        if (!input.value.trim()) {
-            isValid = false;
-            input.classList.add('border-red-500');
-            input.classList.remove('border-slate-700');
-        } else {
-            input.classList.remove('border-red-500');
-            input.classList.add('border-slate-700');
-        }
-    });
-
-    if (isValid) {
-        // Send email using EmailJS
-        const templateParams = {
-            to_email: 'kevinkiprono431@gmail.com',
-            user_name: userName,
-            user_email: userEmail,
-            message: message
-        };
-
-        emailjs.send('service_zgkpxnl', 'template_XXXXX', templateParams)
-            .then(function(response) {
-                showNotification('Message sent successfully! I will get back to you soon.', 'success');
-                contactForm.reset();
-            })
-            .catch(function(error) {
-                showNotification('Error sending message. Please try again or email me directly.', 'error');
-                console.error('EmailJS error:', error);
-            });
-    } else {
-        showNotification('Please fill out all fields correctly.', 'error');
+    console.log('Attempting to initialize contact form...');
+    
+    if (!contactForm) {
+        console.warn('Contact form not found');
+        return;
     }
-});
+
+    console.log('Contact form found, attaching listeners...');
+
+    // Initialize EmailJS with your actual public key
+    if (typeof emailjs === 'undefined') {
+        console.error('EmailJS library not loaded');
+        return;
+    }
+    
+    emailjs.init('IW1VorNMyn49NOqRs');
+    console.log('EmailJS initialized successfully');
+
+    // Remove any existing listeners to avoid duplicates
+    const newForm = contactForm.cloneNode(true);
+    contactForm.parentNode.replaceChild(newForm, contactForm);
+    
+    const form = document.getElementById('contact-form');
+    
+    form.addEventListener('submit', function(e) {
+        console.log('Submit event fired');
+        e.preventDefault();
+        e.stopPropagation();
+        console.log('Form submission prevented, processing with EmailJS...');
+
+        // Get form values
+        const userName = form.querySelector('input[name="user_name"]')?.value.trim();
+        const userEmail = form.querySelector('input[name="user_email"]')?.value.trim();
+        const message = form.querySelector('textarea[name="message"]')?.value.trim();
+        
+        console.log('Form values:', { userName, userEmail, message });
+
+        // Basic validation
+        const inputs = form.querySelectorAll('input, textarea');
+        let isValid = true;
+
+        inputs.forEach(input => {
+            if (!input.value.trim()) {
+                isValid = false;
+                input.classList.add('border-red-500');
+                input.classList.remove('border-slate-700');
+            } else {
+                input.classList.remove('border-red-500');
+                input.classList.add('border-slate-700');
+            }
+        });
+
+        if (isValid && userName && userEmail && message) {
+            console.log('Form is valid, sending email...');
+            
+            // Send email using EmailJS
+            const templateParams = {
+                to_email: 'kevinkiprono431@gmail.com',
+                user_name: userName,
+                user_email: userEmail,
+                message: message
+            };
+
+            console.log('Template params:', templateParams);
+
+            emailjs.send('service_3h4am08', 'template_ke2s2hq', templateParams)
+                .then(function(response) {
+                    console.log('✅ Email sent successfully:', response);
+                    showNotification('Message sent successfully! I will get back to you soon.', 'success');
+                    form.reset();
+                })
+                .catch(function(error) {
+                    console.error('❌ EmailJS error details:', error);
+                    console.error('Error status:', error.status);
+                    console.error('Error text:', error.text);
+                    showNotification('Error sending message. Please try again or email me directly.', 'error');
+                });
+        } else {
+            console.log('Form validation failed');
+            showNotification('Please fill out all fields correctly.', 'error');
+        }
+        
+        return false;
+    }, false);
+    
+    console.log('Contact form listener attached successfully');
+}
+
+// Initialize contact form when DOM is ready
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+        console.log('✅ DOMContentLoaded event fired');
+        initializeContactForm();
+    });
+} else {
+    console.log('✅ Document already loaded, initializing immediately');
+    initializeContactForm();
+}
+
+// Also try on load event as backup
+window.addEventListener('load', () => {
+    console.log('✅ Window load event fired');
+    const form = document.getElementById('contact-form');
+    if (form && !form.hasListener) {
+        initializeContactForm();
+    }
+}, false);
 
 // Notification system
 function showNotification(message, type = 'success') {
@@ -190,7 +250,7 @@ window.addEventListener('scroll', () => {
     if (heroSection && scrollPosition < window.innerHeight) {
         // Subtle parallax movement
         const parallaxValue = scrollPosition * 0.5;
-        heroSection.style.transform = translateY(${parallaxValue}px);
+        heroSection.style.transform = `translateY(${parallaxValue}px)`;
     }
 });
 

@@ -1,0 +1,263 @@
+<!--
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmailJS Debug</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .info {
+            color: #666;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            color: #333;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        
+        .console-log {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f5f5f5;
+            border-radius: 5px;
+            max-height: 200px;
+            overflow-y: auto;
+            font-size: 12px;
+            font-family: monospace;
+            border: 1px solid #ddd;
+        }
+        
+        .console-log p {
+            margin: 5px 0;
+            color: #333;
+        }
+        
+        .console-log .success {
+            color: #28a745;
+        }
+        
+        .console-log .error {
+            color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📧 EmailJS Debug Test</h1>
+        <p class="info">Fill the form and click Send to test EmailJS</p>
+        
+        <form id="test-form">
+            <div class="form-group">
+                <label for="user_name">Name:</label>
+                <input type="text" id="user_name" name="user_name" placeholder="Your Name" required>
+            </div>
+            <div class="form-group">
+                <label for="user_email">Email:</label>
+                <input type="email" id="user_email" name="user_email" placeholder="Your Email" required>
+            </div>
+            <div class="form-group">
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" placeholder="Your Message" rows="5" required></textarea>
+            </div>
+            <button type="submit">Send Test Email</button>
+        </form>
+        
+        <div id="status" class="status"></div>
+        <div id="console" class="console-log"></div>
+    </div>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/index.min.js"></script>
+    <script>
+        const consoleDiv = document.getElementById('console');
+        const statusDiv = document.getElementById('status');
+        
+        function log(message, type = 'info') {
+            const p = document.createElement('p');
+            p.textContent = message;
+            if (type === 'success') {
+                p.className = 'success';
+                p.textContent = '✅ ' + message;
+            } else if (type === 'error') {
+                p.className = 'error';
+                p.textContent = '❌ ' + message;
+            } else {
+                p.textContent = '📝 ' + message;
+            }
+            consoleDiv.appendChild(p);
+            consoleDiv.scrollTop = consoleDiv.scrollHeight;
+            
+            // Also log to browser console
+            console.log(message, type);
+        }
+        
+        // Check if EmailJS is loaded
+        log('Checking EmailJS library...', 'info');
+        if (typeof emailjs !== 'undefined') {
+            log('EmailJS library loaded successfully', 'success');
+        } else {
+            log('EmailJS library NOT found', 'error');
+        }
+        
+        // Initialize EmailJS
+        if (typeof emailjs !== 'undefined') {
+            try {
+                emailjs.init('IW1VorNMyn49NOqRs');
+                log('EmailJS initialized with public key', 'success');
+            } catch (error) {
+                log('Error initializing EmailJS: ' + error.message, 'error');
+            }
+        }
+        
+        const form = document.getElementById('test-form');
+        
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            log('Form submitted', 'info');
+            
+            statusDiv.className = '';
+            statusDiv.textContent = '';
+            
+            const userName = document.getElementById('user_name').value;
+            const userEmail = document.getElementById('user_email').value;
+            const message = document.getElementById('message').value;
+            
+            log(`Name: ${userName}`, 'info');
+            log(`Email: ${userEmail}`, 'info');
+            log(`Message: ${message}`, 'info');
+            
+            if (!userName || !userEmail || !message) {
+                log('Form validation failed - empty fields', 'error');
+                statusDiv.className = 'status error';
+                statusDiv.textContent = '❌ Please fill all fields';
+                return;
+            }
+            
+            const templateParams = {
+                to_email: 'kevinkiprono431@gmail.com',
+                user_name: userName,
+                user_email: userEmail,
+                message: message
+            };
+            
+            log('Sending email...', 'info');
+            log(`Service ID: service_3h4am08`, 'info');
+            log(`Template ID: template_ke2s2hq`, 'info');
+            
+            emailjs.send('service_3h4am08', 'template_ke2s2hq', templateParams)
+                .then(function(response) {
+                    log(`Email sent! Status: ${response.status}`, 'success');
+                    statusDiv.className = 'status success';
+                    statusDiv.textContent = '✅ Email sent successfully! Check your inbox.';
+                    form.reset();
+                })
+                .catch(function(error) {
+                    log(`Error: ${error.status} - ${error.text}`, 'error');
+                    statusDiv.className = 'status error';
+                    statusDiv.textContent = `❌ Error: ${error.status} - ${error.text}`;
+                });
+        });
+    </script>
+</body>
+</html>
+-->
